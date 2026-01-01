@@ -1,12 +1,17 @@
 // app/dashboard/settings/page.tsx
-import UpgradeButton from "./upgrade-button";
+import UpgradeButton from './upgrade-button';
+
+type SearchParams = {
+  success?: string;
+  canceled?: string;
+};
 
 export default async function SettingsPage(props: {
-  searchParams?: Promise<{ success?: string; canceled?: string }>;
+  searchParams?: Promise<SearchParams>;
 }) {
   const searchParams = await props.searchParams;
-  const success = searchParams?.success === "1";
-  const canceled = searchParams?.canceled === "1";
+  const success = searchParams?.success === '1';
+  const canceled = searchParams?.canceled === '1';
 
   return (
     <div className="w-full max-w-3xl">
